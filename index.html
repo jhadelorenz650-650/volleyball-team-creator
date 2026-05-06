@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Team Creator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>My Team Creator</h1>
+        <p class="watermark">Developed by: Jhade Lorenz</p>
+        
+        <div class="input-grid">
+            <div class="role-container">
+                <label>Open Spikers (2 per team)</label>
+                <div class="input-row">
+                    <input type="text" id="openInput" placeholder="Add name...">
+                    <button onclick="addPlayer('open')">+</button>
+                </div>
+                <div id="openList" class="player-list"></div>
+            </div>
+            
+            <div class="role-container">
+                <div class="label-flex">
+                    <label id="middleLabel">Middle Blockers (1 per team)</label>
+                    <select id="middleCountPerTeam" onchange="updateMiddleLabel()">
+                        <option value="1">1 Per Team</option>
+                        <option value="2">2 Per Team</option>
+                    </select>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="middleInput" placeholder="Add name...">
+                    <button onclick="addPlayer('middle')">+</button>
+                </div>
+                <div id="middleList" class="player-list"></div>
+            </div>
+
+            <div class="role-container">
+                <label>Setters (1 per team)</label>
+                <div class="input-row">
+                    <input type="text" id="setterInput" placeholder="Add name...">
+                    <button onclick="addPlayer('setter')">+</button>
+                </div>
+                <div id="setterList" class="player-list"></div>
+            </div>
+
+            <div class="role-container">
+                <label>Liberos (1 per team)</label>
+                <div class="input-row">
+                    <input type="text" id="liberoInput" placeholder="Add name...">
+                    <button onclick="addPlayer('libero')">+</button>
+                </div>
+                <div id="liberoList" class="player-list"></div>
+            </div>
+
+            <div class="role-container">
+                <label>Opposite Hitters (1 per team)</label>
+                <div class="input-row">
+                    <input type="text" id="oppositeInput" placeholder="Add name...">
+                    <button onclick="addPlayer('opposite')">+</button>
+                </div>
+                <div id="oppositeList" class="player-list"></div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="team-select">
+                <label>Teams to Generate:</label>
+                <input type="number" id="teamCount" value="2" min="1" max="10">
+            </div>
+            <button id="shuffleBtn" class="main-btn">GENERATE TEAMS</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
